@@ -1,0 +1,13 @@
+@import "tailwindcss";
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; color-scheme: dark; }
+body { background: #000; color: #fff; font-family: var(--font), sans-serif; }
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md bg-blue-600 px-5 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-blue-500 disabled:opacity-50; }
+  .ghost { @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/25 px-5 py-3 text-sm font-semibold transition hover:border-white; }
+  .h2 { @apply mb-10 max-w-2xl text-3xl font-bold tracking-tight md:text-5xl; }
+  label { @apply flex flex-col gap-2 text-sm text-white/70; }
+  input, select, textarea { @apply w-full rounded-md border border-white/20 bg-black p-3 text-base text-white focus:border-blue-500; }
+}
+:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
