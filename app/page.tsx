@@ -68,7 +68,7 @@ export default function Home() {
           <div className="mb-6 flex flex-wrap gap-2">{["All", ...work.map(w => w[1])].map(c => <button key={c} aria-pressed={filter === c} onClick={() => setFilter(c)} className={filter === c ? "btn" : "ghost"}>{c}</button>)}</div>
           <div className="grid gap-5 md:grid-cols-2">{work.filter(w => filter === "All" || w[1] === filter).map(([name, cat, kind]) => (
             <motion.article layout key={name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="group rounded-xl border border-white/10 bg-slate-950 p-6">
-              <Mock kind={kind} /><h3 className="mt-4 text-xl font-bold">{name}</h3><p className="text-sm text-white/60">Concept project in {cat}</p>
+              <img src={"/projects/" + name.split(/[ ,]/)[0].toLowerCase() + ".jpg"} alt={name + " concept design"} className="w-full aspect-[4/3] rounded-xl object-cover" /><h3 className="mt-4 text-xl font-bold">{name}</h3><p className="text-sm text-white/60">Concept project in {cat}</p>
             </motion.article>))}</div>
         </section>
 
