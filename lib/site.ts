@@ -3,8 +3,7 @@ export const site = {
   name: "HADSAN", tagline: "We Build Your Digital Future.",
   email: "hassaankada@gmail.com", phone: "+91 8492986304",
   whatsapp: "https://wa.me/918492986304",
-  socials: { instagram: "", linkedin: "", github: "" }, // paste full links
-};
+    socials: { instagram: "", linkedin: "", github: "" }, // paste full links
 export const nav = [["Home","home"],["Services","services"],["About","about"],["Portfolio","portfolio"],["Contact","contact"]];
 export const types = ["Mobile Application","Website","E-commerce Store","Custom Software","UI/UX Design","Other"];
 export const budgets = ["Not sure yet","Under ₹25,000","₹25,000 – ₹75,000","₹75,000 – ₹2,00,000","Above ₹2,00,000"];
