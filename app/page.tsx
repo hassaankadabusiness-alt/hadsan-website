@@ -7,6 +7,7 @@ import Header, { Logo } from "@/components/Header";
 import Mock from "@/components/Mock";
 import ContactForm from "@/components/ContactForm";
 import Founder from "@/components/Founder";
+import FAQ from "@/components/FAQ";
 import { site, nav, services, reasons, steps, work } from "@/lib/site";
 const Scene = dynamic(() => import("@/components/Scene"), { ssr: false, loading: () => <p className="grid h-full place-items-center text-white/40">Loading 3D view…</p> });
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } };
@@ -51,6 +52,7 @@ export default function Home() {
         </section>
 
         <Founder />
+<FAQ />
 
         <section className="wrap py-24">
           <h2 className="h2">From first conversation to launch</h2>
