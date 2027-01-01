@@ -8,7 +8,7 @@ import Mock from "@/components/Mock";
 import ContactForm from "@/components/ContactForm";
 import Founder from "@/components/Founder";
 import FAQ from "@/components/FAQ";
-import { site, nav, services, reasons, steps, work } from "@/lib/site";
+import { site, nav, reasons, steps, work } from "@/lib/site";
 const Scene = dynamic(() => import("@/components/Scene"), { ssr: false, loading: () => <p className="grid h-full place-items-center text-white/40">Loading 3D view…</p> });
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } };
 
@@ -31,17 +31,6 @@ export default function Home() {
             <p className="mt-10 border-l-2 border-blue-500 pl-3 font-semibold">{site.tagline}</p>
           </motion.div>
           <div className="h-80 md:h-[32rem]" aria-hidden><Scene /></div>
-        </section>
-
-        <section id="services" className="wrap py-24">
-          <h2 className="h2">What we can build for you</h2>
-          <div className="grid gap-px bg-white/10 md:grid-cols-6">
-            {services.map(([title, text, kind], i) => (
-              <a key={title} href="#contact" className={`group bg-black p-6 transition-colors hover:bg-slate-950 ${i < 2 ? "md:col-span-3" : "md:col-span-2"}`}>
-                <Mock kind={kind} /><h3 className="mt-4 text-xl font-bold">{title}</h3><p className="mt-2 text-white/60">{text}</p><p className="mt-4 text-sm text-blue-400">Discuss this project</p>
-              </a>
-            ))}
-          </div>
         </section>
 
         <section id="about" className="bg-white py-24 text-black">
@@ -80,9 +69,8 @@ export default function Home() {
         </section>
       </main>
       <footer className="border-t border-white/10 py-14 text-sm text-white/60">
-        <div className="wrap grid gap-8 md:grid-cols-4">
+        <div className="wrap grid gap-8 md:grid-cols-3">
           <div><div className="text-white"><Logo /></div><p className="mt-3">{site.tagline} A digital development agency for websites and mobile apps.</p></div>
-          <div className="flex flex-col gap-2">{services.map(s => <a key={s[0]} href="#services">{s[0]}</a>)}</div>
           <div className="flex flex-col gap-2">{nav.map(([l, id]) => <a key={id} href={`#${id}`}>{l}</a>)}</div>
           <div className="flex flex-col gap-2"><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a>
             <div className="flex gap-4">{(Object.keys(icons) as (keyof typeof icons)[]).map(k => { const Icon = icons[k]; const url: string = site.socials[k];
